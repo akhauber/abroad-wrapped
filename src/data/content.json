@@ -24,8 +24,8 @@
       "value": 113
     },
     {
-      "label": "Distance traveled (estimated)",
-      "value": "145,000 km"
+      "label": "Distance traveled",
+      "value": "176,842 km"
     },
     {
       "label": "Flights missed",
@@ -36,8 +36,8 @@
       "value": 89
     },
     {
-      "label": "Travel spending (estimated)",
-      "value": "£109,340"
+      "label": "Travel spending",
+      "value": "£108,726"
     },
     {
       "label": "Highest-rated destination",
@@ -82,7 +82,9 @@
   "gallery": [],
   "gratitude": [],
   "extraResponses": [],
-  "music": {},
+  "music": {
+    "default": "music/06 - Oasis - Wonderwall.mp3"
+  },
   "favoritePhotos": [
     {
       "name": "Aidan",
