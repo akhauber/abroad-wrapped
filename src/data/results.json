@@ -1,17 +1,21 @@
 {
   "schema": 1,
-  "responseCount": 6,
+  "responseCount": 9,
   "awards": [
     {
       "question": "Easiest to ragebait?",
       "votes": [
         {
           "name": "Aidan",
-          "count": 4
+          "count": 5
         },
         {
           "name": "Joanne",
-          "count": 2
+          "count": 3
+        },
+        {
+          "name": "Jaden",
+          "count": 1
         }
       ]
     },
@@ -20,10 +24,14 @@
       "votes": [
         {
           "name": "Joanne",
-          "count": 4
+          "count": 6
         },
         {
           "name": "Andrew",
+          "count": 1
+        },
+        {
+          "name": "Benson",
           "count": 1
         },
         {
@@ -36,15 +44,19 @@
       "question": "First out in the hunger games?",
       "votes": [
         {
+          "name": "Aidan",
+          "count": 2
+        },
+        {
+          "name": "Benson",
+          "count": 2
+        },
+        {
           "name": "Jake",
           "count": 2
         },
         {
-          "name": "Aidan",
-          "count": 1
-        },
-        {
-          "name": "Benson",
+          "name": "Ella",
           "count": 1
         },
         {
@@ -61,8 +73,16 @@
       "question": "Most likely to marry someone twice their age?",
       "votes": [
         {
+          "name": "Kaleb",
+          "count": 3
+        },
+        {
           "name": "Benson",
           "count": 2
+        },
+        {
+          "name": "Andrew",
+          "count": 1
         },
         {
           "name": "Elizabeth",
@@ -75,10 +95,6 @@
         {
           "name": "Jake",
           "count": 1
-        },
-        {
-          "name": "Kaleb",
-          "count": 1
         }
       ]
     },
@@ -87,6 +103,10 @@
       "votes": [
         {
           "name": "Benson",
+          "count": 4
+        },
+        {
+          "name": "Joanne",
           "count": 2
         },
         {
@@ -95,10 +115,6 @@
         },
         {
           "name": "Ella",
-          "count": 1
-        },
-        {
-          "name": "Joanne",
           "count": 1
         },
         {
@@ -112,11 +128,11 @@
       "votes": [
         {
           "name": "Benson",
-          "count": 4
+          "count": 6
         },
         {
           "name": "Aidan",
-          "count": 1
+          "count": 2
         },
         {
           "name": "Jake",
@@ -129,6 +145,10 @@
       "votes": [
         {
           "name": "Matt",
+          "count": 3
+        },
+        {
+          "name": "Ryan",
           "count": 3
         },
         {
@@ -149,19 +169,19 @@
       "question": "Most likely to get in a fight and win?",
       "votes": [
         {
+          "name": "Elizabeth",
+          "count": 3
+        },
+        {
+          "name": "Ryan",
+          "count": 3
+        },
+        {
           "name": "Jaden",
           "count": 2
         },
         {
-          "name": "Ryan",
-          "count": 2
-        },
-        {
           "name": "Andrew",
-          "count": 1
-        },
-        {
-          "name": "Elizabeth",
           "count": 1
         }
       ]
@@ -171,7 +191,7 @@
       "votes": [
         {
           "name": "Ella",
-          "count": 3
+          "count": 6
         },
         {
           "name": "Jake",
@@ -192,10 +212,18 @@
       "votes": [
         {
           "name": "Andrew",
-          "count": 3
+          "count": 4
         },
         {
           "name": "Elizabeth",
+          "count": 1
+        },
+        {
+          "name": "Jaden",
+          "count": 1
+        },
+        {
+          "name": "Jake",
           "count": 1
         },
         {
@@ -213,7 +241,11 @@
       "votes": [
         {
           "name": "Benson",
-          "count": 5
+          "count": 7
+        },
+        {
+          "name": "Elizabeth",
+          "count": 1
         },
         {
           "name": "Kaleb",
@@ -226,6 +258,10 @@
       "votes": [
         {
           "name": "Jaden",
+          "count": 3
+        },
+        {
+          "name": "Andrew",
           "count": 2
         },
         {
@@ -237,7 +273,7 @@
           "count": 1
         },
         {
-          "name": "Andrew",
+          "name": "Jake",
           "count": 1
         }
       ]
@@ -247,10 +283,14 @@
       "votes": [
         {
           "name": "Joanne",
-          "count": 3
+          "count": 4
         },
         {
           "name": "Aidan",
+          "count": 2
+        },
+        {
+          "name": "Benson",
           "count": 1
         },
         {
@@ -268,7 +308,7 @@
       "votes": [
         {
           "name": "Matt",
-          "count": 3
+          "count": 6
         },
         {
           "name": "Elizabeth",
@@ -285,7 +325,7 @@
       "votes": [
         {
           "name": "Benson",
-          "count": 6
+          "count": 9
         }
       ]
     },
@@ -293,12 +333,12 @@
       "question": "Who's done the least studying while abroad?",
       "votes": [
         {
-          "name": "Andrew",
-          "count": 3
+          "name": "Kaleb",
+          "count": 5
         },
         {
-          "name": "Kaleb",
-          "count": 3
+          "name": "Andrew",
+          "count": 4
         }
       ]
     },
@@ -307,15 +347,15 @@
       "votes": [
         {
           "name": "Benson",
-          "count": 4
+          "count": 5
         },
         {
           "name": "Aidan",
-          "count": 1
+          "count": 2
         },
         {
           "name": "Kaleb",
-          "count": 1
+          "count": 2
         }
       ]
     },
@@ -324,14 +364,22 @@
       "votes": [
         {
           "name": "Andrew",
-          "count": 3
+          "count": 4
         },
         {
           "name": "Elizabeth",
           "count": 2
         },
         {
+          "name": "Aidan",
+          "count": 1
+        },
+        {
           "name": "Jaden",
+          "count": 1
+        },
+        {
+          "name": "Kaleb",
           "count": 1
         }
       ]
@@ -343,11 +391,11 @@
       "votes": [
         {
           "name": "Iceland",
-          "count": 2
+          "count": 3
         },
         {
           "name": "Morocco",
-          "count": 2
+          "count": 3
         },
         {
           "name": "Amsterdam",
@@ -355,6 +403,10 @@
         },
         {
           "name": "Lake Bled",
+          "count": 1
+        },
+        {
+          "name": "Other responses",
           "count": 1
         }
       ]
@@ -364,7 +416,7 @@
       "votes": [
         {
           "name": "Other responses",
-          "count": 4
+          "count": 7
         },
         {
           "name": "Friendsgiving / Blackout Wednesday",
@@ -376,8 +428,8 @@
       "question": "Best London food spot?",
       "votes": [
         {
-          "name": "Bedford",
-          "count": 1
+          "name": "Other responses",
+          "count": 4
         },
         {
           "name": "Devonshire",
@@ -401,5 +453,16 @@
         }
       ]
     }
+  ],
+  "gratitude": [
+    "Meeting every single amazing person I’m close with from abroad. It’s special ",
+    "Joanne, for making the abroad experience what it was and bringing everyone together. And for making every silent room loud asf and being so extroverted, weird and open 🤣🤣 that everyone bonds over trolling her",
+    "I am grateful for Jaden because he has continued to push me intellectually despite being abroad and is very funny ",
+    "Our Friendsgiving group. Everyone in it made my abroad the best that it was. Couldn’t have asked for a better abroad with any other group of people. So grateful to have met the most genuine and amazing people that I can have as friends for the rest of my life. I love all of you guys and I’m going to miss each and every single person ❤️",
+    "Andrew, he always made the initiative to invite me out, gave me great life as well as career advice. He made me laugh and although was greedy af, made sure everyone felt included an was an overall great guy to meet and be around",
+    "everyone has truly played such a special role in my time abroad--i couldn't have asked for a better group of friends to make all these memories with. (shoutout to joanne & elizabeth for showing me unconditional love and being there for me in a million ways. yall's friendship makes my heart SO happy & i can't wait to be friends for life. maybe shoutout to ryan too). 💗",
+    "Thank you Ella for making this form",
+    "I am so grateful for ella and elizabeth - was hoping and praying for the girlfriends of my abroad dreams and my wish came true halfway through! Elizabeth makes me howl with laughter and I’ve realized we are life twins & being with ella never fails to form a ball of light and fuzzy joy in my chest and makes me feel seen. Love you girls ",
+    "So grateful for my cosmic connections, Andrew and Ryan, I feel like I am most similar to them mentally and can have the most intellectual conversations and/or the most retarded convos with them. And being able to experience shrooms with them makes me feel so much closer to them as friends. I am grateful for everyone though, you all made my life so much better."
   ]
 }
