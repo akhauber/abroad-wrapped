@@ -20,18 +20,22 @@ const storageKey='wrapped:'+hash;
 function getSaved(){try{const n=Number(localStorage.getItem(storageKey));return Number.isInteger(n)&&n>=0&&n<frames.length?n:0}catch{return 0}}
 const fullscreen=()=>{try{const action=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();action?.catch(()=>{})}catch{}};
 function App(){
- const [assets,setAssets]=useState(null),[progress,setProgress]=useState([0,0]),[started,setStarted]=useState(false),[index,setIndex]=useState(0),[saved,setSaved]=useState(getSaved),[muted,setMuted]=useState(false),[nav,setNav]=useState(false),[replay,setReplay]=useState(0),[audioAvailable,setAudioAvailable]=useState(true);
+ const [assets,setAssets]=useState(null),[progress,setProgress]=useState([0,0]),[index,setIndex]=useState(0),[saved,setSaved]=useState(getSaved),[muted,setMuted]=useState(false),[nav,setNav]=useState(false),[replay,setReplay]=useState(0),[audioAvailable,setAudioAvailable]=useState(false);
  const stage=useRef(null),audio=useRef(new AudioManager()),navRef=useRef(null);
  const s=frames[index],url=p=>assets?.urls.get(p)||'';
  const go=n=>setIndex(Math.max(0,Math.min(frames.length-1,n)));
  useEffect(()=>{let mounted=true;preload(content,(a,b)=>{if(mounted)setProgress([a,b])}).then(result=>{if(mounted)setAssets(result)});return()=>{mounted=false;audio.current.stop()}},[]);
- const start=async(resume=false)=>{const ok=await audio.current.unlock();setAudioAvailable(ok);go(resume?saved:0);setStarted(true)};
- useEffect(()=>{if(!started)return;try{localStorage.setItem(storageKey,String(index))}catch{}setSaved(index)},[started,index]);
- useEffect(()=>{if(started&&assets)audio.current.play(s.chapter,url(content.music[s.chapter]))},[started,s.chapter,assets,audioAvailable]);
+ useEffect(()=>{
+  let pending=false;
+  const unlock=async()=>{if(pending)return;pending=true;const ok=await audio.current.unlock();pending=false;if(ok){setAudioAvailable(true);window.removeEventListener('pointerdown',unlock);window.removeEventListener('keydown',unlock)}};
+  window.addEventListener('pointerdown',unlock);window.addEventListener('keydown',unlock);
+  return()=>{window.removeEventListener('pointerdown',unlock);window.removeEventListener('keydown',unlock)};
+ },[]);
+ useEffect(()=>{try{localStorage.setItem(storageKey,String(index))}catch{}setSaved(index)},[index]);
+ useEffect(()=>{if(audioAvailable&&assets)audio.current.play(s.chapter,url(content.music[s.chapter]))},[s.chapter,assets,audioAvailable]);
  useEffect(()=>{audio.current.mute(muted)},[muted]);
  useEffect(()=>{if(nav)navRef.current?.focus()},[nav]);
  useEffect(()=>{
-  if(!started)return;
   const handler=e=>{
    if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
    if(e.key==='Escape'){setNav(false);return}
@@ -43,15 +47,10 @@ function App(){
    if(e.key.toLowerCase()==='r')setReplay(v=>v+1);
   };
   window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)
- },[started,index,nav]);
- useLayoutEffect(()=>started?enter(stage.current,s.kind):undefined,[started,index,replay]);
+ },[index,nav]);
+ useLayoutEffect(()=>enter(stage.current,s.kind),[index,replay]);
  const wins=s.votes?.filter(v=>v.count>0&&v.count===s.votes[0]?.count)||[];
  const distinct=frames.filter(f=>!f.reveal).length;
- const placeholderCount=content.stats.filter(x=>x.value==null).length;
- if(!started)return <main className="ready">
- <header><span>ABROAD WRAPPED / 2026</span><span>PREVIEW</span></header>
- <section><p className="eyebrow">London / Autumn 2026</p><h1>Ready when<br/>you are.</h1><div className="readiness"><p><span>Response snapshot</span><strong>{data.responseCount} responses</strong></p><p><span>Photo & music assets</span><strong>{assets?(assets.failed.length?assets.failed.length+' unavailable':'Ready'):'Loading '+progress[0]+'/'+progress[1]}</strong></p><p><span>Travel statistics</span><strong>{placeholderCount} placeholders</strong></p><p><span>Presentation</span><strong>{distinct} slides</strong></p></div><div className="start-actions"><button className="primary" disabled={!assets} onClick={()=>start(false)}>Start presentation <span>→</span></button>{saved>0&&<button disabled={!assets} onClick={()=>start(true)}>Resume</button>}</div>{assets?.failed.length>0&&<p className="quiet">Missing assets will use placeholders.</p>}<p className="quiet">Space to advance · F fullscreen · G jump to slide</p></section>
- </main>;
  return <main className={'stage '+s.tone}>
  <header><span>ABROAD WRAPPED / 2026</span><span>{s.chapter.toUpperCase()}</span></header>
  <section key={index+':'+replay} ref={stage} className={'slide '+s.kind+(s.reveal?' revealed':'')}>
@@ -65,7 +64,7 @@ function App(){
  {s.kind==='gratitude'&&<Gratitude notes={s.notes}/>}
  {s.kind==='end'&&<><h1 className="hero" data-enter>{content.closing}</h1><p className="eyebrow" data-enter>London / 2026</p></>}
  </section>
- <footer><div className="timeline"><input type="range" min={0} max={frames.length-1} step={1} value={index} aria-label="Jump to presentation slide" aria-valuetext={s.chapter+' — '+(s.question||s.title||s.label||s.kind)+(s.reveal?' — results':'')} onChange={e=>go(Number(e.target.value))} onPointerUp={e=>e.currentTarget.blur()} style={{'--played':100*index/Math.max(1,frames.length-1)+'%'}}/><div className="timeline-markers" aria-hidden="true">{frames.map((f,i)=>i===0||frames[i-1].chapter!==f.chapter?<span key={i} style={{left:100*i/Math.max(1,frames.length-1)+'%'}}/>:null)}</div></div><div className="controls"><span>{String(s.id+1).padStart(2,'0')} / {distinct}</span><button disabled={index===0} onClick={()=>go(index-1)}>Back</button><button disabled={index===frames.length-1} onClick={()=>go(index+1)}>{s.kind==='award'&&!s.reveal?'Reveal':'Next'}</button><button onClick={()=>setMuted(v=>!v)}>{!audioAvailable?'Audio unavailable':muted?'Unmute':'Mute'}</button><button onClick={fullscreen}>Fullscreen</button><button onClick={()=>setNav(true)}>Slides</button>{index===frames.length-1&&<button onClick={()=>go(0)}>Replay</button>}</div></footer>
+ <footer><div className="timeline"><input type="range" min={0} max={frames.length-1} step={1} value={index} aria-label="Jump to presentation slide" aria-valuetext={s.chapter+' — '+(s.question||s.title||s.label||s.kind)+(s.reveal?' — results':'')} onChange={e=>go(Number(e.target.value))} onPointerUp={e=>e.currentTarget.blur()} style={{'--played':100*index/Math.max(1,frames.length-1)+'%'}}/><div className="timeline-markers" aria-hidden="true">{frames.map((f,i)=>i===0||frames[i-1].chapter!==f.chapter?<span key={i} style={{left:100*i/Math.max(1,frames.length-1)+'%'}}/>:null)}</div></div><div className="controls"><span>{String(s.id+1).padStart(2,'0')} / {distinct}</span><button disabled={index===0} onClick={()=>go(index-1)}>Back</button><button disabled={index===frames.length-1} onClick={()=>go(index+1)}>{s.kind==='award'&&!s.reveal?'Reveal':'Next'}</button><button onClick={()=>{if(!audioAvailable){audio.current.unlock().then(setAudioAvailable)}else setMuted(v=>!v)}}>{!audioAvailable?'Enable audio':muted?'Unmute':'Mute'}</button><button onClick={fullscreen}>Fullscreen</button><button onClick={()=>setNav(true)}>Slides</button>{index===frames.length-1&&<button onClick={()=>go(0)}>Replay</button>}</div></footer>
  {nav&&<div className="overlay" onClick={()=>setNav(false)}><div className="navigator" role="dialog" aria-modal="true" aria-label="Slide navigator" tabIndex={-1} ref={navRef} onClick={e=>e.stopPropagation()}><div className="nav-head"><h2>Go to slide</h2><button onClick={()=>setNav(false)}>Close</button></div>{frames.map((f,i)=>!f.reveal&&<button key={i} onClick={()=>{go(i);setNav(false)}}><span>{String(f.id+1).padStart(2,'0')}</span>{f.question||f.title||f.label||f.chapter}</button>)}</div></div>}
  </main>
 }
