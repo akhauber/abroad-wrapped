@@ -21,3 +21,10 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(new['awards'][0],old['awards'][0])
     def test_decrease(self):
         with self.assertRaises(ValueError): parse(sample([['1','Aidan','','']]),{'responseCount':2})
+
+    def test_gratitude_verbatim(self):
+        note='  Thanks, friend!\nReally appreciate you.  '
+        raw=sample([['1','Aidan',note,'private']],['Timestamp',Q,'Someone you are grateful for & why','Private notes'])
+        result=parse(raw)
+        self.assertEqual(result['gratitude'],[note])
+        self.assertNotIn('private',str(result))
