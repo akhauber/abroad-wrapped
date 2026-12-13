@@ -5,6 +5,7 @@ import data from './data/results.json';
 import content from './data/content.json';
 import PieChart from './components/PieChart';
 import Photo from './components/Photo';
+import Gratitude from './components/Gratitude';
 import {makeSlides} from './presentation/slides';
 import {preload} from './presentation/assets';
 import {AudioManager} from './presentation/audio';
@@ -60,9 +61,8 @@ function App(){
  {s.kind==='award'&&<><p data-enter className="eyebrow">The superlatives</p><h2 data-enter className={s.reveal?'question compact':'question'}>{s.question}</h2>{s.reveal?<><PieChart votes={s.votes} colors={colors}/>{wins.length>0&&<div data-enter className="winner">{wins.length>1?'Tied: ':''}{wins.map(v=>v.name).join(' & ')}{wins.length===1?' wins.':''}{wins.length===1&&url(content.portraits[wins[0].name])&&<img src={url(content.portraits[wins[0].name])} alt=""/>}</div>}</>:<p data-enter className="quiet">Make your predictions.</p>}</>}
  {s.kind==='favorite'&&<><h2 data-enter className="question compact">{s.question}</h2><div className="favorite-list">{s.votes.length?s.votes.map((v,i)=><div data-enter key={v.name}><span>{String(i+1).padStart(2,'0')}</span><strong>{v.name}</strong><span>{v.count} {v.count===1?'vote':'votes'}</span></div>):<p>No responses yet.</p>}</div></>}
  {s.kind==='moment'&&<div className="moment-grid"><Photo url={url(s.photo)} label="Moment photo"/><div className="story-panel"><p data-enter className="eyebrow">Moment {String(s.rank).padStart(2,'0')}</p><h2 data-enter>{s.title}.</h2><p data-enter className="story">{s.story}</p></div></div>}
- {s.kind==='gallery'&&<div className="gallery-grid">{s.photos.map((p,i)=><Photo key={i} url={url(p)} label={'Photo '+(i+1)}/>)}</div>}
  {s.kind==='text'&&<div className="text-layout"><h2 data-enter>{s.title}</h2><p data-enter className="story">{s.text}</p>{s.photo&&<Photo url={url(s.photo)}/>}</div>}
- {s.kind==='bookends'&&<><h2 data-enter>From the first to the last.</h2><div className="bookends"><Photo url={url(content.firstPhoto)} label="First group photo"/><Photo url={url(content.lastPhoto)} label="Last group photo"/></div></>}
+ {s.kind==='gratitude'&&<Gratitude notes={s.notes}/>}
  {s.kind==='end'&&<><h1 className="hero" data-enter>{content.closing}</h1><p className="eyebrow" data-enter>London / 2026</p></>}
  </section>
  <footer><div className="progress"><div style={{width:100*(index+1)/frames.length+'%'}}/></div><div className="controls"><span>{String(s.id+1).padStart(2,'0')} / {distinct}</span><button disabled={index===0} onClick={()=>go(index-1)}>Back</button><button disabled={index===frames.length-1} onClick={()=>go(index+1)}>{s.kind==='award'&&!s.reveal?'Reveal':'Next'}</button><button onClick={()=>setMuted(v=>!v)}>{!audioAvailable?'Audio unavailable':muted?'Unmute':'Mute'}</button><button onClick={fullscreen}>Fullscreen</button><button onClick={()=>setNav(true)}>Slides</button>{index===frames.length-1&&<button onClick={()=>go(0)}>Replay</button>}</div></footer>
