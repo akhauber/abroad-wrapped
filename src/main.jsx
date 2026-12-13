@@ -34,7 +34,8 @@ function App(){
   return()=>{window.removeEventListener('pointerdown',unlock);window.removeEventListener('keydown',unlock)};
  },[]);
  useEffect(()=>{try{localStorage.setItem(storageKey,String(index))}catch{}setSaved(index)},[index]);
- useEffect(()=>{if(audioAvailable&&assets)audio.current.play(s.chapter,url(content.music[s.chapter]))},[s.chapter,assets,audioAvailable]);
+ const soundtrack=content.music[s.chapter]||content.music.default;
+ useEffect(()=>{if(audioAvailable&&assets)audio.current.play(soundtrack||'',url(soundtrack))},[soundtrack,assets,audioAvailable]);
  useEffect(()=>{audio.current.mute(muted)},[muted]);
  useEffect(()=>{if(nav)navRef.current?.focus()},[nav]);
  useEffect(()=>{
