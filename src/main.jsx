@@ -21,9 +21,11 @@ function getSaved(){try{const n=Number(localStorage.getItem(storageKey));return 
 const fullscreen=()=>{try{const action=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();action?.catch(()=>{})}catch{}};
 function App(){
  const [assets,setAssets]=useState(null),[progress,setProgress]=useState([0,0]),[index,setIndex]=useState(0),[saved,setSaved]=useState(getSaved),[muted,setMuted]=useState(false),[nav,setNav]=useState(false),[replay,setReplay]=useState(0),[audioAvailable,setAudioAvailable]=useState(false);
- const stage=useRef(null),audio=useRef(new AudioManager()),navRef=useRef(null);
+ const stage=useRef(null),audio=useRef(new AudioManager()),navRef=useRef(null),tap=useRef(null);
  const s=frames[index],url=p=>assets?.urls.get(p)||'';
  const go=n=>setIndex(Math.max(0,Math.min(frames.length-1,n)));
+ const tapStart=e=>{tap.current=null;if(nav||e.pointerType!=='touch'||!e.isPrimary||e.target.closest?.('button,input,a,textarea,select,[tabindex],.chart,.legend,.notes-grid,.story-panel,.text-layout,.favorite-list'))return;tap.current={x:e.clientX,y:e.clientY,id:e.pointerId}};
+ const tapEnd=e=>{const t=tap.current;tap.current=null;if(!t||t.id!==e.pointerId||nav||Math.abs(e.clientX-t.x)>12||Math.abs(e.clientY-t.y)>12)return;if(window.getSelection()?.toString())return;const bounds=e.currentTarget.getBoundingClientRect();go(index+(e.clientX<bounds.left+bounds.width/2?-1:1))};
  useEffect(()=>{let mounted=true;preload(content,(a,b)=>{if(mounted)setProgress([a,b])}).then(result=>{if(mounted)setAssets(result)});return()=>{mounted=false;audio.current.stop()}},[]);
  useEffect(()=>{
   let pending=false;
@@ -53,7 +55,7 @@ function App(){
  const distinct=frames.filter(f=>!f.reveal).length;
  return <main className={'stage '+s.tone}>
  <header><span>ABROAD WRAPPED / 2026</span><span>{s.chapter.toUpperCase()}</span></header>
- <section key={index+':'+replay} ref={stage} className={'slide '+s.kind+(s.reveal?' revealed':'')}>
+ <section key={index+':'+replay} ref={stage} onPointerDown={tapStart} onPointerUp={tapEnd} onPointerCancel={()=>{tap.current=null}} className={'slide '+s.kind+(s.reveal?' revealed':'')}>
  {s.kind==='intro'&&<><p data-enter className="eyebrow">London / Autumn 2026</p><h1 data-enter className="hero">Abroad<br/>Wrapped<span>.</span></h1><div className="intro-bottom" data-enter><strong>2026</strong><p>{content.opening}</p></div></>}
  {s.kind==='chapter'&&<h1 data-enter className="hero">{s.title}</h1>}
  {s.kind==='stat'&&<><p data-enter className="eyebrow">Abroad by the numbers</p><div data-enter className="number">{s.value??'—'}</div><h2 data-enter>{s.label}.</h2>{s.value==null&&<p data-enter className="quiet">Statistic to be added</p>}</>}
@@ -64,7 +66,7 @@ function App(){
  {s.kind==='gratitude'&&<Gratitude notes={s.notes}/>}
  {s.kind==='end'&&<><h1 className="hero" data-enter>{content.closing}</h1><p className="eyebrow" data-enter>London / 2026</p></>}
  </section>
- <footer><div className="timeline"><input type="range" min={0} max={frames.length-1} step={1} value={index} aria-label="Jump to presentation slide" aria-valuetext={s.chapter+' — '+(s.question||s.title||s.label||s.kind)+(s.reveal?' — results':'')} onChange={e=>go(Number(e.target.value))} onPointerUp={e=>e.currentTarget.blur()} style={{'--played':100*index/Math.max(1,frames.length-1)+'%'}}/><div className="timeline-markers" aria-hidden="true">{frames.map((f,i)=>i===0||frames[i-1].chapter!==f.chapter?<span key={i} style={{left:100*i/Math.max(1,frames.length-1)+'%'}}/>:null)}</div></div><div className="controls"><span>{String(s.id+1).padStart(2,'0')} / {distinct}</span><button disabled={index===0} onClick={()=>go(index-1)}>Back</button><button disabled={index===frames.length-1} onClick={()=>go(index+1)}>{s.kind==='award'&&!s.reveal?'Reveal':'Next'}</button><button onClick={()=>{if(!audioAvailable){audio.current.unlock().then(setAudioAvailable)}else setMuted(v=>!v)}}>{!audioAvailable?'Enable audio':muted?'Unmute':'Mute'}</button><button onClick={fullscreen}>Fullscreen</button><button onClick={()=>setNav(true)}>Slides</button>{index===frames.length-1&&<button onClick={()=>go(0)}>Replay</button>}</div></footer>
+ <footer><div className="timeline"><input type="range" min={0} max={frames.length-1} step={1} value={index} aria-label="Jump to presentation slide" aria-valuetext={s.chapter+' — '+(s.question||s.title||s.label||s.kind)+(s.reveal?' — results':'')} onChange={e=>go(Number(e.target.value))} onPointerUp={e=>e.currentTarget.blur()} style={{'--played':100*index/Math.max(1,frames.length-1)+'%'}}/><div className="timeline-markers" aria-hidden="true">{frames.map((f,i)=>i===0||frames[i-1].chapter!==f.chapter?<span key={i} style={{left:100*i/Math.max(1,frames.length-1)+'%'}}/>:null)}</div></div><div className="controls"><span>{String(s.id+1).padStart(2,'0')} / {distinct}</span><button className="direction-arrow" aria-label="Previous slide" title="Previous slide" disabled={index===0} onClick={()=>go(index-1)}>←</button><button className="direction-arrow" aria-label={s.kind==='award'&&!s.reveal?'Reveal results':'Next slide'} title={s.kind==='award'&&!s.reveal?'Reveal results':'Next slide'} disabled={index===frames.length-1} onClick={()=>go(index+1)}>→</button><button onClick={()=>{if(!audioAvailable){audio.current.unlock().then(setAudioAvailable)}else setMuted(v=>!v)}}>{!audioAvailable?'Enable audio':muted?'Unmute':'Mute'}</button><button onClick={fullscreen}>Fullscreen</button><button onClick={()=>setNav(true)}>Slides</button>{index===frames.length-1&&<button onClick={()=>go(0)}>Replay</button>}</div></footer>
  {nav&&<div className="overlay" onClick={()=>setNav(false)}><div className="navigator" role="dialog" aria-modal="true" aria-label="Slide navigator" tabIndex={-1} ref={navRef} onClick={e=>e.stopPropagation()}><div className="nav-head"><h2>Go to slide</h2><button onClick={()=>setNav(false)}>Close</button></div>{frames.map((f,i)=>!f.reveal&&<button key={i} onClick={()=>{go(i);setNav(false)}}><span>{String(f.id+1).padStart(2,'0')}</span>{f.question||f.title||f.label||f.chapter}</button>)}</div></div>}
  </main>
 }
