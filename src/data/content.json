@@ -17,27 +17,27 @@
   "stats": [
     {
       "label": "Countries explored",
-      "value": null
+      "value": 28
     },
     {
       "label": "Flights taken",
-      "value": null
+      "value": 113
     },
     {
-      "label": "Distance traveled",
-      "value": null
+      "label": "Distance traveled (estimated)",
+      "value": "145,000 km"
     },
     {
       "label": "Flights missed",
-      "value": null
+      "value": 4
     },
     {
       "label": "Days abroad",
-      "value": null
+      "value": 89
     },
     {
-      "label": "Travel spending",
-      "value": null
+      "label": "Travel spending (estimated)",
+      "value": "£109,340"
     },
     {
       "label": "Highest-rated destination",
