@@ -1,0 +1,56 @@
+{
+  "people": [
+    "Aidan",
+    "Andrew",
+    "Benson",
+    "Elizabeth",
+    "Ella",
+    "Jaden",
+    "Jake",
+    "Joanne",
+    "Kaleb",
+    "Matt",
+    "Ryan"
+  ],
+  "awards": [
+    "Easiest to ragebait?",
+    "Biggest ragebaiter?",
+    "First out in the hunger games?",
+    "Most likely to marry someone twice their age?",
+    "Has the biggest crashouts?",
+    "Who would you NOT want your kid to date?",
+    "Who would you WANT your kid to date?",
+    "Most likely to get in a fight and win?",
+    "Cry for no reason?",
+    "Who gives the best life advice?",
+    "Most likely to be homeless?",
+    "Most likely have D1 babies?",
+    "Biggest chirper?",
+    "Best fits?",
+    "Worst person to share an Airbnb with?",
+    "Who's done the least studying while abroad?",
+    "Easiest to make fun of?",
+    "Funniest?"
+  ],
+  "favorites": {
+    "Best trip?": {
+      "iceland": "Iceland",
+      "morocco": "Morocco",
+      "moroccoooo": "Morocco",
+      "amsterdam": "Amsterdam",
+      "lake bled": "Lake Bled"
+    },
+    "Best hangout/night out?": {
+      "blackout wednesday / friendsgiving": "Friendsgiving / Blackout Wednesday",
+      "friendsgiving that turned into blackout wednesday": "Friendsgiving / Blackout Wednesday"
+    },
+    "Best London food spot?": {
+      "bedford": "Bedford",
+      "devonshire": "Devonshire",
+      "dishoom": "Dishoom",
+      "german doner kebab": "German Doner Kebab",
+      "shawarma bros": "Shawarma Bros",
+      "tesco": "Tesco"
+    }
+  }
+}

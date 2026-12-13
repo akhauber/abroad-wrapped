@@ -1,0 +1,72 @@
+import React,{useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import '@fontsource-variable/dm-sans';
+import data from './data/results.json';
+import content from './data/content.json';
+import PieChart from './components/PieChart';
+import Photo from './components/Photo';
+import {makeSlides} from './presentation/slides';
+import {preload} from './presentation/assets';
+import {AudioManager} from './presentation/audio';
+import {enter} from './animations';
+import './style.css';
+const palette=['#253d48','#a14d32','#838b68','#76634f','#22241f','#c18b81','#647e88','#a6a080','#635a72','#d0a570','#b7a58b'];
+const colors=Object.fromEntries(content.people.map((p,i)=>[p,palette[i%palette.length]]));
+const frames=makeSlides(data,content);
+const fingerprint=JSON.stringify([data,content]);
+let hash=0;for(let i=0;i<fingerprint.length;i++)hash=(Math.imul(31,hash)+fingerprint.charCodeAt(i))|0;
+const storageKey='wrapped:'+hash;
+function getSaved(){try{const n=Number(localStorage.getItem(storageKey));return Number.isInteger(n)&&n>=0&&n<frames.length?n:0}catch{return 0}}
+const fullscreen=()=>{try{const action=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();action?.catch(()=>{})}catch{}};
+function App(){
+ const [assets,setAssets]=useState(null),[progress,setProgress]=useState([0,0]),[started,setStarted]=useState(false),[index,setIndex]=useState(0),[saved,setSaved]=useState(getSaved),[muted,setMuted]=useState(false),[nav,setNav]=useState(false),[replay,setReplay]=useState(0),[audioAvailable,setAudioAvailable]=useState(true);
+ const stage=useRef(null),audio=useRef(new AudioManager()),navRef=useRef(null);
+ const s=frames[index],url=p=>assets?.urls.get(p)||'';
+ const go=n=>setIndex(Math.max(0,Math.min(frames.length-1,n)));
+ useEffect(()=>{let mounted=true;preload(content,(a,b)=>{if(mounted)setProgress([a,b])}).then(result=>{if(mounted)setAssets(result)});return()=>{mounted=false;audio.current.stop()}},[]);
+ const start=async(resume=false)=>{const ok=await audio.current.unlock();setAudioAvailable(ok);go(resume?saved:0);setStarted(true)};
+ useEffect(()=>{if(!started)return;try{localStorage.setItem(storageKey,String(index))}catch{}setSaved(index)},[started,index]);
+ useEffect(()=>{if(started&&assets)audio.current.play(s.chapter,url(content.music[s.chapter]))},[started,s.chapter,assets,audioAvailable]);
+ useEffect(()=>{audio.current.mute(muted)},[muted]);
+ useEffect(()=>{if(nav)navRef.current?.focus()},[nav]);
+ useEffect(()=>{
+  if(!started)return;
+  const handler=e=>{
+   if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+   if(e.key==='Escape'){setNav(false);return}
+   if(nav)return;
+   if(e.target instanceof HTMLElement&&(e.target.matches('input,textarea,select,[contenteditable=true]')))return;
+   if(['Space','ArrowRight','ArrowLeft'].includes(e.code)){e.preventDefault();if(e.target instanceof HTMLElement&&e.target.matches('button'))e.target.blur();go(index+(e.code==='ArrowLeft'?-1:1));return}
+   if(e.key.toLowerCase()==='f')fullscreen();if(e.key.toLowerCase()==='m')setMuted(v=>!v);
+   if(e.key.toLowerCase()==='g'){e.preventDefault();setNav(true)}
+   if(e.key.toLowerCase()==='r')setReplay(v=>v+1);
+  };
+  window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)
+ },[started,index,nav]);
+ useLayoutEffect(()=>started?enter(stage.current,s.kind):undefined,[started,index,replay]);
+ const wins=s.votes?.filter(v=>v.count>0&&v.count===s.votes[0]?.count)||[];
+ const distinct=frames.filter(f=>!f.reveal).length;
+ const placeholderCount=content.stats.filter(x=>x.value==null).length;
+ if(!started)return <main className="ready">
+ <header><span>ABROAD WRAPPED / 2026</span><span>PREVIEW</span></header>
+ <section><p className="eyebrow">London / Autumn 2026</p><h1>Ready when<br/>you are.</h1><div className="readiness"><p><span>Response snapshot</span><strong>{data.responseCount} responses</strong></p><p><span>Photo & music assets</span><strong>{assets?(assets.failed.length?assets.failed.length+' unavailable':'Ready'):'Loading '+progress[0]+'/'+progress[1]}</strong></p><p><span>Travel statistics</span><strong>{placeholderCount} placeholders</strong></p><p><span>Presentation</span><strong>{distinct} slides</strong></p></div><div className="start-actions"><button className="primary" disabled={!assets} onClick={()=>start(false)}>Start presentation <span>→</span></button>{saved>0&&<button disabled={!assets} onClick={()=>start(true)}>Resume</button>}</div>{assets?.failed.length>0&&<p className="quiet">Missing assets will use placeholders.</p>}<p className="quiet">Space to advance · F fullscreen · G jump to slide</p></section>
+ </main>;
+ return <main className={'stage '+s.tone}>
+ <header><span>ABROAD WRAPPED / 2026</span><span>{s.chapter.toUpperCase()}</span></header>
+ <section key={index+':'+replay} ref={stage} className={'slide '+s.kind+(s.reveal?' revealed':'')}>
+ {s.kind==='intro'&&<><p data-enter className="eyebrow">London / Autumn 2026</p><h1 data-enter className="hero">Abroad<br/>Wrapped<span>.</span></h1><div className="intro-bottom" data-enter><strong>2026</strong><p>{content.opening}</p></div></>}
+ {s.kind==='chapter'&&<h1 data-enter className="hero">{s.title}</h1>}
+ {s.kind==='stat'&&<><p data-enter className="eyebrow">Abroad by the numbers</p><div data-enter className="number">{s.value??'—'}</div><h2 data-enter>{s.label}.</h2>{s.value==null&&<p data-enter className="quiet">Statistic to be added</p>}</>}
+ {s.kind==='award'&&<><p data-enter className="eyebrow">The superlatives</p><h2 data-enter className={s.reveal?'question compact':'question'}>{s.question}</h2>{s.reveal?<><PieChart votes={s.votes} colors={colors}/>{wins.length>0&&<div data-enter className="winner">{wins.length>1?'Tied: ':''}{wins.map(v=>v.name).join(' & ')}{wins.length===1?' wins.':''}{wins.length===1&&url(content.portraits[wins[0].name])&&<img src={url(content.portraits[wins[0].name])} alt=""/>}</div>}</>:<p data-enter className="quiet">Make your predictions.</p>}</>}
+ {s.kind==='favorite'&&<><h2 data-enter className="question compact">{s.question}</h2><div className="favorite-list">{s.votes.length?s.votes.map((v,i)=><div data-enter key={v.name}><span>{String(i+1).padStart(2,'0')}</span><strong>{v.name}</strong><span>{v.count} {v.count===1?'vote':'votes'}</span></div>):<p>No responses yet.</p>}</div></>}
+ {s.kind==='moment'&&<div className="moment-grid"><Photo url={url(s.photo)} label="Moment photo"/><div className="story-panel"><p data-enter className="eyebrow">Moment {String(s.rank).padStart(2,'0')}</p><h2 data-enter>{s.title}.</h2><p data-enter className="story">{s.story}</p></div></div>}
+ {s.kind==='gallery'&&<div className="gallery-grid">{s.photos.map((p,i)=><Photo key={i} url={url(p)} label={'Photo '+(i+1)}/>)}</div>}
+ {s.kind==='text'&&<div className="text-layout"><h2 data-enter>{s.title}</h2><p data-enter className="story">{s.text}</p>{s.photo&&<Photo url={url(s.photo)}/>}</div>}
+ {s.kind==='bookends'&&<><h2 data-enter>From the first to the last.</h2><div className="bookends"><Photo url={url(content.firstPhoto)} label="First group photo"/><Photo url={url(content.lastPhoto)} label="Last group photo"/></div></>}
+ {s.kind==='end'&&<><h1 className="hero" data-enter>{content.closing}</h1><p className="eyebrow" data-enter>London / 2026</p></>}
+ </section>
+ <footer><div className="progress"><div style={{width:100*(index+1)/frames.length+'%'}}/></div><div className="controls"><span>{String(s.id+1).padStart(2,'0')} / {distinct}</span><button disabled={index===0} onClick={()=>go(index-1)}>Back</button><button disabled={index===frames.length-1} onClick={()=>go(index+1)}>{s.kind==='award'&&!s.reveal?'Reveal':'Next'}</button><button onClick={()=>setMuted(v=>!v)}>{!audioAvailable?'Audio unavailable':muted?'Unmute':'Mute'}</button><button onClick={fullscreen}>Fullscreen</button><button onClick={()=>setNav(true)}>Slides</button>{index===frames.length-1&&<button onClick={()=>go(0)}>Replay</button>}</div></footer>
+ {nav&&<div className="overlay" onClick={()=>setNav(false)}><div className="navigator" role="dialog" aria-modal="true" aria-label="Slide navigator" tabIndex={-1} ref={navRef} onClick={e=>e.stopPropagation()}><div className="nav-head"><h2>Go to slide</h2><button onClick={()=>setNav(false)}>Close</button></div>{frames.map((f,i)=>!f.reveal&&<button key={i} onClick={()=>{go(i);setNav(false)}}><span>{String(f.id+1).padStart(2,'0')}</span>{f.question||f.title||f.label||f.chapter}</button>)}</div></div>}
+ </main>
+}
+createRoot(document.getElementById('root')).render(<App/>);

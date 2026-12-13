@@ -1,0 +1,405 @@
+{
+  "schema": 1,
+  "responseCount": 6,
+  "awards": [
+    {
+      "question": "Easiest to ragebait?",
+      "votes": [
+        {
+          "name": "Aidan",
+          "count": 4
+        },
+        {
+          "name": "Joanne",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "question": "Biggest ragebaiter?",
+      "votes": [
+        {
+          "name": "Joanne",
+          "count": 4
+        },
+        {
+          "name": "Andrew",
+          "count": 1
+        },
+        {
+          "name": "Jaden",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "question": "First out in the hunger games?",
+      "votes": [
+        {
+          "name": "Jake",
+          "count": 2
+        },
+        {
+          "name": "Aidan",
+          "count": 1
+        },
+        {
+          "name": "Benson",
+          "count": 1
+        },
+        {
+          "name": "Kaleb",
+          "count": 1
+        },
+        {
+          "name": "Matt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "question": "Most likely to marry someone twice their age?",
+      "votes": [
+        {
+          "name": "Benson",
+          "count": 2
+        },
+        {
+          "name": "Elizabeth",
+          "count": 1
+        },
+        {
+          "name": "Ella",
+          "count": 1
+        },
+        {
+          "name": "Jake",
+          "count": 1
+        },
+        {
+          "name": "Kaleb",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "question": "Has the biggest crashouts?",
+      "votes": [
+        {
+          "name": "Benson",
+          "count": 2
+        },
+        {
+          "name": "Aidan",
+          "count": 1
+        },
+        {
+          "name": "Ella",
+          "count": 1
+        },
+        {
+          "name": "Joanne",
+          "count": 1
+        },
+        {
+          "name": "Ryan",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "question": "Who would you NOT want your kid to date?",
+      "votes": [
+        {
+          "name": "Benson",
+          "count": 4
+        },
+        {
+          "name": "Aidan",
+          "count": 1
+        },
+        {
+          "name": "Jake",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "question": "Who would you WANT your kid to date?",
+      "votes": [
+        {
+          "name": "Matt",
+          "count": 3
+        },
+        {
+          "name": "Aidan",
+          "count": 1
+        },
+        {
+          "name": "Andrew",
+          "count": 1
+        },
+        {
+          "name": "Ella",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "question": "Most likely to get in a fight and win?",
+      "votes": [
+        {
+          "name": "Jaden",
+          "count": 2
+        },
+        {
+          "name": "Ryan",
+          "count": 2
+        },
+        {
+          "name": "Andrew",
+          "count": 1
+        },
+        {
+          "name": "Elizabeth",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "question": "Cry for no reason?",
+      "votes": [
+        {
+          "name": "Ella",
+          "count": 3
+        },
+        {
+          "name": "Jake",
+          "count": 1
+        },
+        {
+          "name": "Joanne",
+          "count": 1
+        },
+        {
+          "name": "Matt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "question": "Who gives the best life advice?",
+      "votes": [
+        {
+          "name": "Andrew",
+          "count": 3
+        },
+        {
+          "name": "Elizabeth",
+          "count": 1
+        },
+        {
+          "name": "Joanne",
+          "count": 1
+        },
+        {
+          "name": "Ryan",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "question": "Most likely to be homeless?",
+      "votes": [
+        {
+          "name": "Benson",
+          "count": 5
+        },
+        {
+          "name": "Kaleb",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "question": "Most likely have D1 babies?",
+      "votes": [
+        {
+          "name": "Jaden",
+          "count": 2
+        },
+        {
+          "name": "Matt",
+          "count": 2
+        },
+        {
+          "name": "Aidan",
+          "count": 1
+        },
+        {
+          "name": "Andrew",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "question": "Biggest chirper?",
+      "votes": [
+        {
+          "name": "Joanne",
+          "count": 3
+        },
+        {
+          "name": "Aidan",
+          "count": 1
+        },
+        {
+          "name": "Jaden",
+          "count": 1
+        },
+        {
+          "name": "Kaleb",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "question": "Best fits?",
+      "votes": [
+        {
+          "name": "Matt",
+          "count": 3
+        },
+        {
+          "name": "Elizabeth",
+          "count": 2
+        },
+        {
+          "name": "Ryan",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "question": "Worst person to share an Airbnb with?",
+      "votes": [
+        {
+          "name": "Benson",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "question": "Who's done the least studying while abroad?",
+      "votes": [
+        {
+          "name": "Andrew",
+          "count": 3
+        },
+        {
+          "name": "Kaleb",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "question": "Easiest to make fun of?",
+      "votes": [
+        {
+          "name": "Benson",
+          "count": 4
+        },
+        {
+          "name": "Aidan",
+          "count": 1
+        },
+        {
+          "name": "Kaleb",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "question": "Funniest?",
+      "votes": [
+        {
+          "name": "Andrew",
+          "count": 3
+        },
+        {
+          "name": "Elizabeth",
+          "count": 2
+        },
+        {
+          "name": "Jaden",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "favorites": [
+    {
+      "question": "Best trip?",
+      "votes": [
+        {
+          "name": "Iceland",
+          "count": 2
+        },
+        {
+          "name": "Morocco",
+          "count": 2
+        },
+        {
+          "name": "Amsterdam",
+          "count": 1
+        },
+        {
+          "name": "Lake Bled",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "question": "Best hangout/night out?",
+      "votes": [
+        {
+          "name": "Other responses",
+          "count": 4
+        },
+        {
+          "name": "Friendsgiving / Blackout Wednesday",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "question": "Best London food spot?",
+      "votes": [
+        {
+          "name": "Bedford",
+          "count": 1
+        },
+        {
+          "name": "Devonshire",
+          "count": 1
+        },
+        {
+          "name": "Dishoom",
+          "count": 1
+        },
+        {
+          "name": "German Doner Kebab",
+          "count": 1
+        },
+        {
+          "name": "Shawarma Bros",
+          "count": 1
+        },
+        {
+          "name": "Tesco",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

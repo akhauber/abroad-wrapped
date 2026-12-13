@@ -1,0 +1,86 @@
+{
+  "opening": "One semester. A lifetime of lore.",
+  "closing": "Until the next trip.",
+  "people": [
+    "Aidan",
+    "Andrew",
+    "Benson",
+    "Elizabeth",
+    "Ella",
+    "Jaden",
+    "Jake",
+    "Joanne",
+    "Kaleb",
+    "Matt",
+    "Ryan"
+  ],
+  "stats": [
+    {
+      "label": "Countries explored",
+      "value": null
+    },
+    {
+      "label": "Flights taken",
+      "value": null
+    },
+    {
+      "label": "Distance traveled",
+      "value": null
+    },
+    {
+      "label": "Flights missed",
+      "value": null
+    },
+    {
+      "label": "Days abroad",
+      "value": null
+    },
+    {
+      "label": "Travel spending",
+      "value": null
+    },
+    {
+      "label": "Highest-rated destination",
+      "value": null
+    }
+  ],
+  "moments": [
+    {
+      "rank": 5,
+      "title": "Moment 5",
+      "story": "Story to be added.",
+      "photo": ""
+    },
+    {
+      "rank": 4,
+      "title": "Moment 4",
+      "story": "Story to be added.",
+      "photo": ""
+    },
+    {
+      "rank": 3,
+      "title": "Moment 3",
+      "story": "Story to be added.",
+      "photo": ""
+    },
+    {
+      "rank": 2,
+      "title": "Moment 2",
+      "story": "Story to be added.",
+      "photo": ""
+    },
+    {
+      "rank": 1,
+      "title": "Moment 1",
+      "story": "Story to be added.",
+      "photo": ""
+    }
+  ],
+  "portraits": {},
+  "firstPhoto": "",
+  "lastPhoto": "",
+  "gallery": [],
+  "gratitude": [],
+  "extraResponses": [],
+  "music": {}
+}
