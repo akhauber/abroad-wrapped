@@ -12,11 +12,9 @@ export function makeSlides(data,c){
  (c.extraResponses||[]).forEach(a=>add('text','Favorites','ivory',a));
  chapter('Top five moments','ink','Five moments.');
  [...c.moments].sort((a,b)=>b.rank-a.rank).forEach(m=>add('moment','Top five moments','sand',m));
- chapter('Camera roll','olive','The camera roll.');
- const photos=c.gallery.length?c.gallery:['','',''];
- for(let i=0;i<photos.length;i+=3)add('gallery','Camera roll','ivory',{photos:photos.slice(i,i+3)});
  chapter('One last thing','ink','One last thing.');
- (c.gratitude.length?c.gratitude:[{text:'Gratitude messages to be added.'}]).forEach(g=>add('text','One last thing','sand',{title:g.name||'Thank you.',...g}));
- add('bookends','One last thing','sand');add('end','One last thing','ink');
+ const notes=data.gratitude?.length?data.gratitude:(c.gratitude||[]).map(g=>g.text).filter(Boolean);
+ add('gratitude','One last thing','sand',{title:'A little gratitude.',notes});
+ add('end','One last thing','ink');
  return slides.flatMap((s,i)=>s.kind==='award'?[{...s,id:i,reveal:false},{...s,id:i,reveal:true}]:[{...s,id:i}])
 }
