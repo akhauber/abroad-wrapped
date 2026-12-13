@@ -63,6 +63,7 @@ function App(){
  {s.kind==='favorite'&&<><h2 data-enter className="question compact">{s.question}</h2><div className="favorite-list">{s.votes.length?s.votes.map((v,i)=><div data-enter key={v.name}><span>{String(i+1).padStart(2,'0')}</span><strong>{v.name}</strong><span>{v.count} {v.count===1?'vote':'votes'}</span></div>):<p>No responses yet.</p>}</div></>}
  {s.kind==='moment'&&<div className="moment-grid"><Photo url={url(s.photo)} label="Moment photo"/><div className="story-panel"><p data-enter className="eyebrow">Moment {String(s.rank).padStart(2,'0')}</p><h2 data-enter>{s.title}.</h2><p data-enter className="story">{s.story}</p></div></div>}
  {s.kind==='text'&&<div className="text-layout"><h2 data-enter>{s.title}</h2><p data-enter className="story">{s.text}</p>{s.photo&&<Photo url={url(s.photo)}/>}</div>}
+ {s.kind==='favoritePhotos'&&<div className="favorite-photo-grid">{s.photos.map(p=><figure className="favorite-photo-item" data-enter key={p.name}><figcaption>{p.name}</figcaption><Photo url={url(p.photo)} label="Photo to be added"/></figure>)}</div>}
  {s.kind==='gratitude'&&<Gratitude notes={s.notes}/>}
  {s.kind==='end'&&<><h1 className="hero" data-enter>{content.closing}</h1><p className="eyebrow" data-enter>London / 2026</p></>}
  </section>
