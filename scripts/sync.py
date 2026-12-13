@@ -43,7 +43,14 @@ def parse(raw, previous=None):
                 if q in old: output.append(old[q])
             else: output.append(tally(q,SCHEMA['favorites'][q] if open_text else roster,open_text))
         return output
-    return {'schema':1,'responseCount':len(rows),'awards':section(SCHEMA['awards']),'favorites':section(SCHEMA['favorites'],True)}
+    # Publish only the explicitly requested gratitude question verbatim.
+    candidates=[h for h in headers if 'grateful' in norm(h) and ('someone' in norm(h) or 'who' in norm(h))]
+    if len(candidates)==1:
+        gratitude=[row[candidates[0]] for row in rows if (row.get(candidates[0]) or '').strip()]
+    else:
+        gratitude=(previous or {}).get('gratitude',[])
+        print('Gratitude column missing or ambiguous; retaining previous notes')
+    return {'schema':1,'responseCount':len(rows),'awards':section(SCHEMA['awards']),'favorites':section(SCHEMA['favorites'],True),'gratitude':gratitude}
 def main():
     old=json.loads(TARGET.read_text()) if TARGET.exists() else None
     if len(sys.argv)>1:
