@@ -82,5 +82,51 @@
   "gallery": [],
   "gratitude": [],
   "extraResponses": [],
-  "music": {}
+  "music": {},
+  "favoritePhotos": [
+    {
+      "name": "Aidan",
+      "photo": ""
+    },
+    {
+      "name": "Andrew",
+      "photo": ""
+    },
+    {
+      "name": "Benson",
+      "photo": ""
+    },
+    {
+      "name": "Elizabeth",
+      "photo": ""
+    },
+    {
+      "name": "Ella",
+      "photo": ""
+    },
+    {
+      "name": "Jaden",
+      "photo": ""
+    },
+    {
+      "name": "Jake",
+      "photo": ""
+    },
+    {
+      "name": "Joanne",
+      "photo": ""
+    },
+    {
+      "name": "Kaleb",
+      "photo": ""
+    },
+    {
+      "name": "Matt",
+      "photo": ""
+    },
+    {
+      "name": "Ryan",
+      "photo": ""
+    }
+  ]
 }
