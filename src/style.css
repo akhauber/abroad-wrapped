@@ -53,3 +53,9 @@
 
 /* A scattered scrapbook of the remaining memories. */
 .slide.otherMoments{justify-content:safe center}.slide .other-moments-title{font-size:clamp(28px,min(5vw,7vh),85px);margin:0 0 2vh}.memory-scatter{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;gap:clamp(8px,1.3vw,20px);padding:12px 8px;min-height:0;overflow:auto}.memory-slip{background:#f8edc3;padding:clamp(8px,1vw,16px) clamp(10px,1.4vw,22px);max-width:31%;font-size:clamp(12px,min(1.35vw,2.4vh),22px);line-height:1.2;font-weight:650;letter-spacing:-.025em;rotate:var(--tilt);box-shadow:2px 3px 7px #29261f18}.memory-slip:nth-child(3n+2){background:#e2e5c7}.memory-slip:nth-child(3n){background:#f1d8c6}.memory-slip:nth-child(5n){font-weight:800}@media(max-width:700px){.memory-slip{max-width:46%;font-size:12px}.memory-scatter{gap:10px}}
+
+/* Preserve the full original image aspect ratio on every slide. */
+.photo:has(img),.winner-portrait .photo:has(img),.favorite-photo-item .photo:has(img),.couple-portrait .couple-images .photo:has(img){aspect-ratio:auto;background:transparent;min-height:0;overflow:visible}
+.photo img,.winner-portrait .photo img,.favorite-photo-item .photo img{display:block;width:auto;height:auto;max-width:100%;max-height:64vh;object-fit:contain;min-height:0}
+.winner-portrait .photo img{max-height:43vh}.favorite-photo-item .photo img{max-height:65vh}
+@media(max-width:700px){.winner-portrait .photo img{max-height:23vh}.favorite-photo-item .photo img{max-height:60vh}.moment-grid .photo img{max-height:34vh}}
