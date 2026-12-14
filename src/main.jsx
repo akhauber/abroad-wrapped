@@ -22,7 +22,7 @@ const fullscreen=()=>{try{const action=document.fullscreenElement?document.exitF
 function App(){
  const [assets,setAssets]=useState(null),[progress,setProgress]=useState([0,0]),[index,setIndex]=useState(0),[saved,setSaved]=useState(getSaved),[muted,setMuted]=useState(false),[nav,setNav]=useState(false),[replay,setReplay]=useState(0),[audioAvailable,setAudioAvailable]=useState(false);
  const stage=useRef(null),audio=useRef(null),navRef=useRef(null),tap=useRef(null);
- const s=frames[index],url=p=>assets?.urls.get(p)||'';
+ const s=frames[index],url=p=>p?(assets?.urls.get(p)||asset(p)):'';
  const go=n=>setIndex(Math.max(0,Math.min(frames.length-1,n)));
  const tapStart=e=>{tap.current=null;if(nav||e.pointerType!=='touch'||!e.isPrimary||e.target.closest?.('button,input,a,textarea,select,[tabindex],.chart,.legend,.notes-grid,.story-panel,.text-layout,.favorite-list'))return;tap.current={x:e.clientX,y:e.clientY,id:e.pointerId}};
  const tapEnd=e=>{const t=tap.current;tap.current=null;if(!t||t.id!==e.pointerId||nav||Math.abs(e.clientX-t.x)>12||Math.abs(e.clientY-t.y)>12)return;if(window.getSelection()?.toString())return;const bounds=e.currentTarget.getBoundingClientRect();go(index+(e.clientX<bounds.left+bounds.width/2?-1:1))};
