@@ -24,12 +24,13 @@
       "value": 113
     },
     {
-      "label": "Distance traveled",
-      "value": "176,842 km"
+      "label": "Flights missed",
+      "value": 5,
+      "note": "(thanks benson)"
     },
     {
-      "label": "Flights missed",
-      "value": 4
+      "label": "Distance traveled",
+      "value": "176,842 km"
     },
     {
       "label": "Days abroad",
