@@ -30,3 +30,19 @@
 .award.revealed .winner-headline{justify-content:center;text-align:center;width:100%;margin:1vh 0 2vh}.award.revealed .winner-headline h3{font-size:clamp(42px,min(9vw,13vh),150px)}.award.revealed .winner-headline>div{min-width:0}.award.revealed .result-grid{max-width:1000px}.award.revealed .result-question{text-align:center;align-self:center}.award.revealed .eyebrow{text-align:center}@media(max-width:700px){.award.revealed .winner-headline h3{font-size:clamp(36px,11vw,65px)}}
 
 .favorite-photo-grid{display:flex;justify-content:center;align-items:flex-start;gap:2vw;width:100%;margin:auto 0}.favorite-photo-item{flex:0 1 calc((100% - 4vw)/3);min-width:0;margin:0}.favorite-photo-item figcaption{font-size:clamp(12px,1.3vw,20px);font-weight:550;margin:0 0 1vh;text-align:left}.favorite-photo-item .photo{aspect-ratio:3/4;max-height:65vh;min-height:0;background:#d4cbbd}.favorite-photo-item .photo img{object-fit:contain}.favorite-photo-item .photo span{font-size:12px;text-align:center;padding:8px}@media(max-width:700px){.favorite-photo-grid{gap:2vw}.favorite-photo-item figcaption{font-size:11px;overflow-wrap:anywhere}.favorite-photo-item .photo{aspect-ratio:3/5;max-height:60vh}}
+
+/* Editorial two-column award reveal */
+.award.revealed .award-results{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr);gap:clamp(20px,4vw,70px);align-items:center;width:100%;margin:2vh auto 0;max-width:1450px}
+.award.revealed .winner-headline{margin:0;min-width:0;display:block;text-align:left}
+.winner-portraits{display:flex;align-items:flex-start;justify-content:center;gap:1.2vw;width:100%}
+.winner-portrait{flex:1;min-width:0;max-width:360px;margin:0}
+.winner-portrait .photo{aspect-ratio:4/5;min-height:0;max-height:43vh;width:100%;background:#d4cbbd}
+.winner-portrait .photo img{width:100%;height:100%;object-fit:cover}
+.winner-portrait figcaption{font-size:clamp(26px,min(5vw,7vh),88px);line-height:1;letter-spacing:-.065em;font-weight:850;margin:.9vh 0 0;text-align:left;overflow-wrap:anywhere}
+.winner-portrait:not(:only-child) figcaption{font-size:clamp(17px,2.7vw,42px)}
+.award-breakdown{min-width:0;border-left:1px solid #22241f30;padding-left:clamp(16px,3vw,48px)}
+.award.revealed .award-breakdown .result-grid{grid-template-columns:1fr;gap:1vh;max-width:none}
+.award.revealed .award-breakdown .chart{width:min(27vh,100%)}
+.award.revealed .award-breakdown .legend{max-height:30vh}
+.award.revealed .award-breakdown .legend-row{font-size:clamp(12px,min(1.5vw,2.2vh),21px)}
+@media(max-width:700px){.award.revealed .award-results{grid-template-columns:1fr;gap:2vh}.award-breakdown{border-left:0;border-top:1px solid #22241f30;padding:1vh 0 0}.winner-portrait{max-width:180px}.winner-portrait .photo{max-height:23vh}.winner-portrait figcaption{font-size:clamp(24px,7vw,48px)}.award.revealed .award-breakdown .chart{width:min(22vh,100%)}.award.revealed .award-breakdown .legend{max-height:none}}
