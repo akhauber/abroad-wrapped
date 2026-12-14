@@ -46,3 +46,7 @@
 .award.revealed .award-breakdown .legend{max-height:30vh}
 .award.revealed .award-breakdown .legend-row{font-size:clamp(12px,min(1.5vw,2.2vh),21px)}
 @media(max-width:700px){.award.revealed .award-results{grid-template-columns:1fr;gap:2vh}.award-breakdown{border-left:0;border-top:1px solid #22241f30;padding:1vh 0 0}.winner-portrait{max-width:180px}.winner-portrait .photo{max-height:23vh}.winner-portrait figcaption{font-size:clamp(24px,7vw,48px)}.award.revealed .award-breakdown .chart{width:min(22vh,100%)}.award.revealed .award-breakdown .legend{max-height:none}}
+
+/* Keep chart text proportional to the actual donut hole. */
+.chart{container-type:inline-size}.chart-center{inset:25%;align-content:center;justify-items:center;gap:2px}.chart-center strong{font-size:clamp(16px,15cqw,52px);line-height:1;letter-spacing:-.055em;white-space:nowrap}.chart-center span{font-size:clamp(8px,5.5cqw,15px);line-height:1.15;white-space:nowrap}
+.couple-portrait .couple-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.couple-portrait .couple-images .photo{aspect-ratio:3/4}.couple-portrait figcaption{font-size:clamp(24px,min(4vw,6vh),65px)}
