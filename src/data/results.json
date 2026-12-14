@@ -476,12 +476,40 @@
       "question": "Best hangout/night out?",
       "votes": [
         {
-          "name": "Other responses",
-          "count": 6
-        },
-        {
           "name": "Friendsgiving / Blackout Wednesday",
           "count": 5
+        },
+        {
+          "name": "O’Neill’s nights",
+          "count": 2
+        },
+        {
+          "name": "I ❤️ London shirt-signing night",
+          "count": 2
+        },
+        {
+          "name": "Simmons nights",
+          "count": 1
+        },
+        {
+          "name": "Late-night yap sessions",
+          "count": 1
+        },
+        {
+          "name": "First Bedford hangout",
+          "count": 1
+        },
+        {
+          "name": "M&S snacks",
+          "count": 1
+        },
+        {
+          "name": "Final Ministry night",
+          "count": 1
+        },
+        {
+          "name": "Barcelona Razzmatazz",
+          "count": 1
         }
       ]
     },
