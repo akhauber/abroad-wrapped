@@ -423,6 +423,23 @@
           "count": 1
         }
       ]
+    },
+    {
+      "question": "Couple that never was?",
+      "votes": [
+        {
+          "name": "Aidan & Spirit",
+          "count": 6
+        },
+        {
+          "name": "Benson & Matt",
+          "count": 4
+        },
+        {
+          "name": "Benson & Katherine",
+          "count": 1
+        }
+      ]
     }
   ],
   "favorites": [
@@ -465,23 +482,6 @@
         {
           "name": "Friendsgiving / Blackout Wednesday",
           "count": 5
-        }
-      ]
-    },
-    {
-      "question": "Couple that never was?",
-      "votes": [
-        {
-          "name": "Aidan & Spirit",
-          "count": 6
-        },
-        {
-          "name": "Benson & Matt",
-          "count": 4
-        },
-        {
-          "name": "Benson & Katherine",
-          "count": 1
         }
       ]
     },
