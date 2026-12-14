@@ -38,18 +38,18 @@
 .winner-portrait{flex:1;min-width:0;max-width:360px;margin:0}
 .winner-portrait .photo{aspect-ratio:4/5;min-height:0;max-height:43vh;width:100%;background:#d4cbbd}
 .winner-portrait .photo img{width:100%;height:100%;object-fit:cover}
-.winner-portrait figcaption{font-size:clamp(26px,min(5vw,7vh),88px);line-height:1;letter-spacing:-.065em;font-weight:850;margin:.9vh 0 0;text-align:left;overflow-wrap:anywhere}
-.winner-portrait:not(:only-child) figcaption{font-size:clamp(17px,2.7vw,42px)}
+.winner-portrait figcaption{font-size:clamp(23px,min(4.2vw,6vh),74px);line-height:1;letter-spacing:-.065em;font-weight:850;margin:.9vh 0 0;text-align:left;overflow-wrap:anywhere}
+.winner-portrait:not(:only-child) figcaption{font-size:clamp(16px,2.3vw,36px)}
 .award-breakdown{min-width:0;border-left:1px solid #22241f30;padding-left:clamp(16px,3vw,48px)}
 .award.revealed .award-breakdown .result-grid{grid-template-columns:1fr;gap:1vh;max-width:none}
 .award.revealed .award-breakdown .chart{width:min(27vh,100%)}
 .award.revealed .award-breakdown .legend{max-height:30vh}
 .award.revealed .award-breakdown .legend-row{font-size:clamp(12px,min(1.5vw,2.2vh),21px)}
-@media(max-width:700px){.award.revealed .award-results{grid-template-columns:1fr;gap:2vh}.award-breakdown{border-left:0;border-top:1px solid #22241f30;padding:1vh 0 0}.winner-portrait{max-width:180px}.winner-portrait .photo{max-height:23vh}.winner-portrait figcaption{font-size:clamp(24px,7vw,48px)}.award.revealed .award-breakdown .chart{width:min(22vh,100%)}.award.revealed .award-breakdown .legend{max-height:none}}
+@media(max-width:700px){.award.revealed .award-results{grid-template-columns:1fr;gap:2vh}.award-breakdown{border-left:0;border-top:1px solid #22241f30;padding:1vh 0 0}.winner-portrait{max-width:180px}.winner-portrait .photo{max-height:23vh}.winner-portrait figcaption{font-size:clamp(21px,6vw,41px)}.award.revealed .award-breakdown .chart{width:min(22vh,100%)}.award.revealed .award-breakdown .legend{max-height:none}}
 
 /* Keep chart text proportional to the actual donut hole. */
 .chart{container-type:inline-size}.chart-center{inset:25%;align-content:center;justify-items:center;gap:2px}.chart-center strong{font-size:clamp(16px,15cqw,52px);line-height:1;letter-spacing:-.055em;white-space:nowrap}.chart-center span{font-size:clamp(8px,5.5cqw,15px);line-height:1.15;white-space:nowrap}
-.couple-portrait .couple-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.couple-portrait .couple-images .photo{aspect-ratio:3/4}.couple-portrait figcaption{font-size:clamp(24px,min(4vw,6vh),65px)}
+.couple-portrait .couple-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.couple-portrait .couple-images .photo{aspect-ratio:3/4}.couple-portrait figcaption{font-size:clamp(21px,min(3.4vw,5.1vh),55px)}
 
 /* A scattered scrapbook of the remaining memories. */
 .slide.otherMoments{justify-content:safe center}.slide .other-moments-title{font-size:clamp(28px,min(5vw,7vh),85px);margin:0 0 2vh}.memory-scatter{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;gap:clamp(8px,1.3vw,20px);padding:12px 8px;min-height:0;overflow:auto}.memory-slip{background:#f8edc3;padding:clamp(8px,1vw,16px) clamp(10px,1.4vw,22px);max-width:31%;font-size:clamp(12px,min(1.35vw,2.4vh),22px);line-height:1.2;font-weight:650;letter-spacing:-.025em;rotate:var(--tilt);box-shadow:2px 3px 7px #29261f18}.memory-slip:nth-child(3n+2){background:#e2e5c7}.memory-slip:nth-child(3n){background:#f1d8c6}.memory-slip:nth-child(5n){font-weight:800}@media(max-width:700px){.memory-slip{max-width:46%;font-size:12px}.memory-scatter{gap:10px}}
