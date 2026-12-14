@@ -86,47 +86,47 @@
   "favoritePhotos": [
     {
       "name": "Aidan",
-      "photo": ""
+      "photo": "favorite-photos/aidan.jpg"
     },
     {
       "name": "Andrew",
-      "photo": ""
+      "photo": "favorite-photos/andrew.jpg"
     },
     {
       "name": "Benson",
-      "photo": ""
+      "photo": "favorite-photos/benson.jpg"
     },
     {
       "name": "Elizabeth",
-      "photo": ""
+      "photo": "favorite-photos/elizabeth.jpg"
     },
     {
       "name": "Ella",
-      "photo": ""
+      "photo": "favorite-photos/ella.jpg"
     },
     {
       "name": "Jaden",
-      "photo": ""
+      "photo": "favorite-photos/jaden.jpg"
     },
     {
       "name": "Jake",
-      "photo": ""
+      "photo": "favorite-photos/jake.jpg"
     },
     {
       "name": "Joanne",
-      "photo": ""
+      "photo": "favorite-photos/joanne.jpg"
     },
     {
       "name": "Kaleb",
-      "photo": ""
+      "photo": "favorite-photos/kaleb.jpg"
     },
     {
       "name": "Matt",
-      "photo": ""
+      "photo": "favorite-photos/matt.jpg"
     },
     {
       "name": "Ryan",
-      "photo": ""
+      "photo": "favorite-photos/ryan.jpg"
     }
   ],
   "otherMoments": [
