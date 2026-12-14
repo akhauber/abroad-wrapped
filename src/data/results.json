@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "responseCount": 9,
+  "responseCount": 11,
   "awards": [
     {
       "question": "Easiest to ragebait?",
@@ -11,11 +11,11 @@
         },
         {
           "name": "Joanne",
-          "count": 3
+          "count": 4
         },
         {
           "name": "Jaden",
-          "count": 1
+          "count": 2
         }
       ]
     },
@@ -27,11 +27,15 @@
           "count": 6
         },
         {
-          "name": "Andrew",
+          "name": "Benson",
+          "count": 2
+        },
+        {
+          "name": "Aidan",
           "count": 1
         },
         {
-          "name": "Benson",
+          "name": "Andrew",
           "count": 1
         },
         {
@@ -52,12 +56,12 @@
           "count": 2
         },
         {
-          "name": "Jake",
+          "name": "Ella",
           "count": 2
         },
         {
-          "name": "Ella",
-          "count": 1
+          "name": "Jake",
+          "count": 2
         },
         {
           "name": "Kaleb",
@@ -65,6 +69,10 @@
         },
         {
           "name": "Matt",
+          "count": 1
+        },
+        {
+          "name": "Ryan",
           "count": 1
         }
       ]
@@ -77,11 +85,15 @@
           "count": 3
         },
         {
+          "name": "Andrew",
+          "count": 2
+        },
+        {
           "name": "Benson",
           "count": 2
         },
         {
-          "name": "Andrew",
+          "name": "Aidan",
           "count": 1
         },
         {
@@ -106,15 +118,19 @@
           "count": 4
         },
         {
+          "name": "Aidan",
+          "count": 2
+        },
+        {
           "name": "Joanne",
           "count": 2
         },
         {
-          "name": "Aidan",
+          "name": "Ella",
           "count": 1
         },
         {
-          "name": "Ella",
+          "name": "Jake",
           "count": 1
         },
         {
@@ -128,7 +144,7 @@
       "votes": [
         {
           "name": "Benson",
-          "count": 6
+          "count": 8
         },
         {
           "name": "Aidan",
@@ -144,12 +160,16 @@
       "question": "Who would you WANT your kid to date?",
       "votes": [
         {
+          "name": "Ryan",
+          "count": 4
+        },
+        {
           "name": "Matt",
           "count": 3
         },
         {
-          "name": "Ryan",
-          "count": 3
+          "name": "Ella",
+          "count": 2
         },
         {
           "name": "Aidan",
@@ -157,10 +177,6 @@
         },
         {
           "name": "Andrew",
-          "count": 1
-        },
-        {
-          "name": "Ella",
           "count": 1
         }
       ]
@@ -173,15 +189,19 @@
           "count": 3
         },
         {
+          "name": "Jaden",
+          "count": 3
+        },
+        {
           "name": "Ryan",
           "count": 3
         },
         {
-          "name": "Jaden",
-          "count": 2
+          "name": "Andrew",
+          "count": 1
         },
         {
-          "name": "Andrew",
+          "name": "Joanne",
           "count": 1
         }
       ]
@@ -195,7 +215,7 @@
         },
         {
           "name": "Jake",
-          "count": 1
+          "count": 3
         },
         {
           "name": "Joanne",
@@ -215,7 +235,15 @@
           "count": 4
         },
         {
+          "name": "Joanne",
+          "count": 2
+        },
+        {
           "name": "Elizabeth",
+          "count": 1
+        },
+        {
+          "name": "Ella",
           "count": 1
         },
         {
@@ -224,10 +252,6 @@
         },
         {
           "name": "Jake",
-          "count": 1
-        },
-        {
-          "name": "Joanne",
           "count": 1
         },
         {
@@ -244,11 +268,15 @@
           "count": 7
         },
         {
+          "name": "Kaleb",
+          "count": 2
+        },
+        {
           "name": "Elizabeth",
           "count": 1
         },
         {
-          "name": "Kaleb",
+          "name": "Jake",
           "count": 1
         }
       ]
@@ -273,7 +301,15 @@
           "count": 1
         },
         {
+          "name": "Elizabeth",
+          "count": 1
+        },
+        {
           "name": "Jake",
+          "count": 1
+        },
+        {
+          "name": "Ryan",
           "count": 1
         }
       ]
@@ -287,11 +323,11 @@
         },
         {
           "name": "Aidan",
-          "count": 2
+          "count": 3
         },
         {
           "name": "Benson",
-          "count": 1
+          "count": 2
         },
         {
           "name": "Jaden",
@@ -308,7 +344,7 @@
       "votes": [
         {
           "name": "Matt",
-          "count": 6
+          "count": 8
         },
         {
           "name": "Elizabeth",
@@ -325,7 +361,7 @@
       "votes": [
         {
           "name": "Benson",
-          "count": 9
+          "count": 11
         }
       ]
     },
@@ -334,11 +370,15 @@
       "votes": [
         {
           "name": "Kaleb",
-          "count": 5
+          "count": 6
         },
         {
           "name": "Andrew",
           "count": 4
+        },
+        {
+          "name": "Jaden",
+          "count": 1
         }
       ]
     },
@@ -347,7 +387,7 @@
       "votes": [
         {
           "name": "Benson",
-          "count": 5
+          "count": 7
         },
         {
           "name": "Aidan",
@@ -364,7 +404,7 @@
       "votes": [
         {
           "name": "Andrew",
-          "count": 4
+          "count": 6
         },
         {
           "name": "Elizabeth",
@@ -390,11 +430,11 @@
       "question": "Best trip?",
       "votes": [
         {
-          "name": "Iceland",
-          "count": 3
+          "name": "Morocco",
+          "count": 4
         },
         {
-          "name": "Morocco",
+          "name": "Iceland",
           "count": 3
         },
         {
@@ -402,11 +442,15 @@
           "count": 1
         },
         {
+          "name": "Krakow and Vienna",
+          "count": 1
+        },
+        {
           "name": "Lake Bled",
           "count": 1
         },
         {
-          "name": "Other responses",
+          "name": "Lake Como",
           "count": 1
         }
       ]
@@ -416,11 +460,11 @@
       "votes": [
         {
           "name": "Other responses",
-          "count": 7
+          "count": 6
         },
         {
           "name": "Friendsgiving / Blackout Wednesday",
-          "count": 2
+          "count": 5
         }
       ]
     },
@@ -428,8 +472,12 @@
       "question": "Best London food spot?",
       "votes": [
         {
-          "name": "Other responses",
-          "count": 4
+          "name": "Nandos",
+          "count": 2
+        },
+        {
+          "name": "Bedford",
+          "count": 1
         },
         {
           "name": "Devonshire",
@@ -440,11 +488,23 @@
           "count": 1
         },
         {
+          "name": "Flat Iron",
+          "count": 1
+        },
+        {
           "name": "German Doner Kebab",
           "count": 1
         },
         {
+          "name": "Halal cart",
+          "count": 1
+        },
+        {
           "name": "Shawarma Bros",
+          "count": 1
+        },
+        {
+          "name": "Simply Indian",
           "count": 1
         },
         {
@@ -463,6 +523,8 @@
     "everyone has truly played such a special role in my time abroad--i couldn't have asked for a better group of friends to make all these memories with. (shoutout to joanne & elizabeth for showing me unconditional love and being there for me in a million ways. yall's friendship makes my heart SO happy & i can't wait to be friends for life. maybe shoutout to ryan too). 💗",
     "Thank you Ella for making this form",
     "I am so grateful for ella and elizabeth - was hoping and praying for the girlfriends of my abroad dreams and my wish came true halfway through! Elizabeth makes me howl with laughter and I’ve realized we are life twins & being with ella never fails to form a ball of light and fuzzy joy in my chest and makes me feel seen. Love you girls ",
-    "So grateful for my cosmic connections, Andrew and Ryan, I feel like I am most similar to them mentally and can have the most intellectual conversations and/or the most retarded convos with them. And being able to experience shrooms with them makes me feel so much closer to them as friends. I am grateful for everyone though, you all made my life so much better."
+    "So grateful for my cosmic connections, Andrew and Ryan, I feel like I am most similar to them mentally and can have the most intellectual conversations and/or the most retarded convos with them. And being able to experience shrooms with them makes me feel so much closer to them as friends. I am grateful for everyone though, you all made my life so much better.",
+    "literally everyone. Being home is such a weird feeling. I feel so disconnected from everyone yet I know we’re bonded for life now. Love you all sm 🫶🫶",
+    "Grateful For Everyone because it wouldn’t be the way it was without any single one of you"
   ]
 }
