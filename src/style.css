@@ -53,3 +53,6 @@
 
 /* A scattered scrapbook of the remaining memories. */
 .slide.otherMoments{justify-content:safe center}.slide .other-moments-title{font-size:clamp(28px,min(5vw,7vh),85px);margin:0 0 2vh}.memory-scatter{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;gap:clamp(8px,1.3vw,20px);padding:12px 8px;min-height:0;overflow:auto}.memory-slip{background:#f8edc3;padding:clamp(8px,1vw,16px) clamp(10px,1.4vw,22px);max-width:31%;font-size:clamp(12px,min(1.35vw,2.4vh),22px);line-height:1.2;font-weight:650;letter-spacing:-.025em;rotate:var(--tilt);box-shadow:2px 3px 7px #29261f18}.memory-slip:nth-child(3n+2){background:#e2e5c7}.memory-slip:nth-child(3n){background:#f1d8c6}.memory-slip:nth-child(5n){font-weight:800}@media(max-width:700px){.memory-slip{max-width:46%;font-size:12px}.memory-scatter{gap:10px}}
+
+/* Two-photo moment spread, matching the existing editorial layout. */
+.moment-photo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vw;align-items:center;min-width:0}.moment-photo-pair .photo{aspect-ratio:3/4;min-height:0;max-height:58vh;background:transparent}.moment-photo-pair .photo img{object-fit:contain}@media(max-width:700px){.moment-photo-pair{gap:2vw}.moment-photo-pair .photo{max-height:34vh}}
