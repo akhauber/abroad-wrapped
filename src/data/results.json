@@ -488,6 +488,10 @@
           "count": 2
         },
         {
+          "name": "Barcelona Razzmatazz",
+          "count": 1
+        },
+        {
           "name": "Late-night yap sessions",
           "count": 1
         },
@@ -501,10 +505,6 @@
         },
         {
           "name": "Final Ministry night",
-          "count": 1
-        },
-        {
-          "name": "Barcelona Razzmatazz",
           "count": 1
         }
       ]
