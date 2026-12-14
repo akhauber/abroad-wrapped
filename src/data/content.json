@@ -43,35 +43,39 @@
       "title": "Ministry nights",
       "story": "The birth and finale of our nights out in London.",
       "mentions": 2,
-      "photo": ""
+      "photo": "moments/ministry.jpg"
     },
     {
       "rank": 4,
       "title": "Bedford hangouts",
       "story": "The first hangout at Bedford, Codenames night, and all the hangouts that followed.",
       "mentions": 2,
-      "photo": ""
+      "photo": "moments/bedford.jpg"
     },
     {
       "rank": 3,
       "title": "Nihi falling off the ATV",
       "story": "The near-death experience that turned into a lifelong memory.",
       "mentions": 3,
-      "photo": ""
+      "photo": "moments/atv.jpg"
     },
     {
       "rank": 2,
       "title": "Shrooms in Amsterdam",
       "story": "The cosmic connectors and that beautiful sunset at Vondelpark.",
       "mentions": 5,
-      "photo": ""
+      "photo": "moments/vondelpark.jpg"
     },
     {
       "rank": 1,
       "title": "Friendsgiving",
       "story": "Friendsgiving. Freaksgiving. Blackout Wednesday.",
       "mentions": 5,
-      "photo": ""
+      "photo": "moments/friendsgiving-1.jpg",
+      "photos": [
+        "moments/friendsgiving-1.jpg",
+        "moments/friendsgiving-2.jpg"
+      ]
     }
   ],
   "portraits": {
