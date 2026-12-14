@@ -75,7 +75,18 @@
     }
   ],
   "portraits": {
-    "Aidan & Spirit": "photos/benson.jpg"
+    "Aidan & Spirit": "photos/benson.jpg",
+    "Aidan": "winners/aidan.jpg",
+    "Andrew": "winners/andrew.jpg",
+    "Benson": "winners/benson.jpg",
+    "Elizabeth": "winners/elizabeth.jpg",
+    "Ella": "winners/ella.jpg",
+    "Jaden": "winners/jaden.jpg",
+    "Jake": "winners/jake.jpg",
+    "Joanne": "winners/joanne.jpg",
+    "Kaleb": "winners/kaleb.jpg",
+    "Matt": "winners/matt.jpg",
+    "Ryan": "winners/ryan.jpg"
   },
   "firstPhoto": "",
   "lastPhoto": "",
