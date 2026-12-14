@@ -5,9 +5,7 @@ export function enter(root,kind){
  const nodes=root.querySelectorAll('[data-enter]');
  if(!nodes.length)return ()=>{};
  const a=animate(nodes,{opacity:[0,1],translateY:[kind==='intro'?70:24,0],delay:stagger(75),duration:kind==='intro'?850:620,ease:'outExpo'});
- const image=root.querySelectorAll('.photo img');
- const b=image.length?animate(image,{scale:[1.045,1],duration:1300,ease:'outQuad'}):null;
- return ()=>{a.cancel();b?.cancel()};
+ return ()=>a.cancel();
 }
 export function chartEnter(el){
  if(reduced()||!el)return ()=>{};
