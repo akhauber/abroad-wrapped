@@ -74,7 +74,9 @@
       "photo": ""
     }
   ],
-  "portraits": {},
+  "portraits": {
+    "Aidan & Spirit": "photos/benson.jpg"
+  },
   "firstPhoto": "",
   "lastPhoto": "",
   "gallery": [],
