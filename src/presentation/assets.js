@@ -1,7 +1,7 @@
 const base=import.meta.env.BASE_URL;
 export const asset=p=>p?base+p.replace(/^\//,''):'';
 export async function preload(content,onProgress){
- const images=[...(content.favoritePhotos||[]).map(p=>p.photo),...Object.values(content.portraits||{}),...content.moments.map(m=>m.photo),...(content.gratitude||[]).map(g=>g.photo),...(content.extraResponses||[]).map(g=>g.photo)];
+ const images=[...(content.favoritePhotos||[]).map(p=>p.photo),...Object.values(content.portraits||{}),...content.moments.flatMap(m=>[m.photo,...(m.photos||[])]),...(content.gratitude||[]).map(g=>g.photo),...(content.extraResponses||[]).map(g=>g.photo)];
  const paths=[...new Set([...images,...Object.values(content.music||{})].filter(Boolean))];
  const urls=new Map(),failed=[];let done=0;
  for(let i=0;i<paths.length;i+=4){
