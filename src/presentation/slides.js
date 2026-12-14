@@ -12,6 +12,7 @@ export function makeSlides(data,c){
  (c.extraResponses||[]).forEach(a=>add('text','Favorites','ivory',a));
  chapter('Top 5 moments','ink','Top 5 moments');
  [...c.moments].sort((a,b)=>b.rank-a.rank).forEach(m=>add('moment','Top 5 moments','sand',m));
+ if(c.otherMoments?.length)add('otherMoments','Top 5 moments','ivory',{title:'And everything in between.',notes:c.otherMoments});
  chapter('Favorite photos','olive','Our favorite photos.');
  const favoritePhotos=c.favoritePhotos||[];
  for(let i=0;i<favoritePhotos.length;i+=3)add('favoritePhotos','Favorite photos','sand',{title:'Favorite photos '+(Math.floor(i/3)+1),photos:favoritePhotos.slice(i,i+3)});
