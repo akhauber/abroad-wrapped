@@ -261,6 +261,19 @@
       ]
     },
     {
+      "question": "Most likely to get an STD?",
+      "votes": [
+        {
+          "name": "Jake",
+          "count": 10
+        },
+        {
+          "name": "Jaden",
+          "count": 1
+        }
+      ]
+    },
+    {
       "question": "Most likely to be homeless?",
       "votes": [
         {
@@ -353,6 +366,15 @@
         {
           "name": "Ryan",
           "count": 1
+        }
+      ]
+    },
+    {
+      "question": "Most likely to get with a minor?",
+      "votes": [
+        {
+          "name": "Jaden",
+          "count": 11
         }
       ]
     },
